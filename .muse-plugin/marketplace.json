@@ -1,6 +1,6 @@
 {
   "name": "superpowers-dev",
-  "description": "Development marketplace for Superpowers core skills library",
+  "description": "Development marketplace for Superpowers skills library (GIS-focused fork)",
   "owner": {
     "name": "Jesse Vincent",
     "email": "jesse@fsck.com"
@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "superpowers",
-      "description": "Core skills library for Muse: TDD, debugging, collaboration patterns, and proven techniques",
+      "description": "GIS skills library: geospatial analysis, mapping, remote sensing, OSM, GeoServer, PostGIS, and tile workflows",
       "version": "7.1.0",
       "source": "./",
       "author": {

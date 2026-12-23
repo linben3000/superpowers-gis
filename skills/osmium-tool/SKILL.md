@@ -10,7 +10,7 @@ description: |
   - Check data quality (reference integrity)
   - Work with OSM history files and change files
   
-  Keywords that trigger this skill: "osmium", "osm", "pbf", "openstreetmap", "tags-filter", "file extract", "map data processing"
+  Keywords: osmium, osm, pbf, openstreetmap, tags-filter, file extract, map data processing
 ---
 
 # osmium-tool Skill

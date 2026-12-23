@@ -1,6 +1,6 @@
 ---
 name: qgis-project
-description: "Use this skill whenever working with QGIS project files (.qgs, .qgz) or QGIS layer files (.qlr, .qml). Triggers include: 'QGIS project', '.qgs file', '.qgz file', 'QGIS layer', 'batch modify QGIS layers', 'extract layer list', 'QGIS symbology', 'layer styles', or any request to create, read, edit, or analyze QGIS project configurations. Also use when the user mentions GIS project management, layer datasource modification, or map project automation. Do NOT use for general GIS analysis, spatial queries, or QGIS plugins unless related to project file manipulation."
+description: Use this skill whenever working with QGIS project files (.qgs, .qgz) or QGIS layer files (.qlr, .qml). Triggers include QGIS project, .qgs/.qgz/.qlr/.qml files, batch modify QGIS layers, extract layer list, symbology or layer styles, and project/layer configuration automation. Do not use for general spatial analysis or QGIS plugin development unless project file manipulation is involved.
 ---
 
 # QGIS Project File Operations

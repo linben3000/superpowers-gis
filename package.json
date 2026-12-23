@@ -1,16 +1,22 @@
 {
   "name": "superpowers",
   "version": "7.1.0",
-  "description": "Superpowers skills and runtime bootstrap for coding agents",
+  "description": "GIS skills library and routing bootstrap for coding agents",
   "type": "module",
   "main": ".opencode/plugins/superpowers.js",
   "keywords": [
-    "pi-package",
+    "gis",
+    "geospatial",
+    "postgis",
+    "geoserver",
+    "osm",
+    "raster",
+    "vector",
+    "mapping",
+    "remote-sensing",
+    "tiles",
     "skills",
-    "tdd",
-    "debugging",
-    "collaboration",
-    "workflow"
+    "plugin"
   ],
   "pi": {
     "extensions": [

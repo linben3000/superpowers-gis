@@ -1,7 +1,7 @@
 {
   "name": "superpowers",
   "version": "7.1.0",
-  "description": "An agentic skills framework & software development methodology that works: planning, TDD, debugging, and collaboration workflows.",
+  "description": "GIS skills library and routing bootstrap for coding agents: geospatial analysis, mapping, remote sensing, OSM, GeoServer, PostGIS, and tile workflows.",
   "author": {
     "name": "Jesse Vincent",
     "email": "jesse@fsck.com",
@@ -11,21 +11,23 @@
   "repository": "https://github.com/obra/superpowers",
   "license": "MIT",
   "keywords": [
-    "brainstorming",
-    "subagent-driven-development",
-    "skills",
-    "planning",
-    "tdd",
-    "debugging",
-    "code-review",
-    "workflow"
+    "gis",
+    "geospatial",
+    "postgis",
+    "geoserver",
+    "osm",
+    "raster",
+    "vector",
+    "mapping",
+    "remote-sensing",
+    "tiles"
   ],
   "skills": "./skills/",
   "hooks": {},
   "interface": {
     "displayName": "Superpowers",
-    "shortDescription": "Planning, TDD, and debugging",
-    "longDescription": "Use Superpowers to guide agent work through brainstorming, implementation planning, test-driven development, systematic debugging, parallel execution, code review, and finish-the-branch workflows.",
+    "shortDescription": "GIS skills and workflows",
+    "longDescription": "Use GIS skills to route and execute geospatial work across GDAL/rasterio, GeoPandas/PostGIS, GeoServer, OSM, web maps, 3D tiles, and remote-sensing workflows.",
     "developerName": "Jesse Vincent",
     "category": "Developer Tools",
     "capabilities": [
@@ -34,8 +36,8 @@
       "Write"
     ],
     "defaultPrompt": [
-      "I've got an idea for something I'd like to build.",
-      "Let's add a feature to this project."
+      "Help me process this GeoTIFF raster.",
+      "How do I publish a layer to GeoServer?"
     ],
     "websiteURL": "https://github.com/obra/superpowers",
     "supportURL": "https://github.com/obra/superpowers/issues",

@@ -1,6 +1,6 @@
-# Superpowers for OpenCode
+# Superpowers (GIS-focused fork) for OpenCode
 
-Complete guide for using Superpowers with [OpenCode.ai](https://opencode.ai).
+Guide for using this GIS-focused Superpowers fork with [OpenCode.ai](https://opencode.ai).
 
 ## Installation
 
@@ -34,7 +34,7 @@ Restart OpenCode. V2 uses the `opencode` command; `opencode2` may be available
 as an alias. The plugin installs through OpenCode's plugin manager and
 registers all skills.
 
-Verify by asking: "Tell me about your superpowers"
+Verify by asking: "What GIS skills are available?"
 
 ### Migrating from the old symlink-based install (V1)
 
@@ -66,10 +66,10 @@ use skill tool to list skills
 ### Loading a Skill
 
 ```
-use skill tool to load brainstorming
+use skill tool to load gdal
 ```
 
-### Personal Skills
+### Personal / Project Skills
 
 Create your own skills in `~/.config/opencode/skills/`:
 
@@ -90,7 +90,7 @@ description: Use when [condition] - [what it does]
 [Your skill content here]
 ```
 
-### Project Skills
+### Repo-level skills
 
 Create project-specific skills in `.opencode/skills/` within your project.
 
@@ -148,7 +148,7 @@ Skills speak in actions rather than naming any one runtime's tools. The bootstra
 
 - "Create a todo" / "mark complete in todo list" → `todowrite`
 - `Subagent (general-purpose):` template → OpenCode's `task` tool with `subagent_type: "general"` (or `"explore"` for codebase exploration)
-- "Invoke a skill" → OpenCode's native `skill` tool with the bare skill name (`superpowers:brainstorming` → `name: "brainstorming"`)
+- "Invoke a skill" ? OpenCode's native `skill` tool with the bare skill name (`superpowers:gdal` ? `name: "gdal"`)
 - "Read a file" → `read`
 - "Create a file" / "edit a file" / "delete a file" → `apply_patch` when available (OpenCode exposes it to most `gpt-` models); otherwise `write` to create or overwrite files, `edit` for targeted changes, and `bash` for deletion
 - "Run a shell command" → `bash`
@@ -159,7 +159,7 @@ Skills speak in actions rather than naming any one runtime's tools. The bootstra
 
 - "Create a todo" → `todowrite` when available (`experimental.todo`); otherwise the mapping tells the model to track the plan in a markdown file (or the harness's plan facility) instead
 - `Subagent (general-purpose):` template → OpenCode's `subagent` tool with `agent: "general"` (or `"explore"`); pass `sessionID` to continue a previous subagent
-- "Invoke a skill" → OpenCode's native `skill` tool with the bare skill id (`superpowers:brainstorming` → `id: "brainstorming"`)
+- "Invoke a skill" ? OpenCode's native `skill` tool with the bare skill id (`superpowers:gdal` ? `id: "gdal"`)
 - "Read a file" → `read`
 - "Create, edit, or delete files" → use `patch` with `patchText` when available; otherwise use `write` to create or overwrite files, `edit` for targeted changes, and `shell` for deletion
 - "Run a shell command" → `shell` (`command`, `workdir`, `timeout`, `background`)

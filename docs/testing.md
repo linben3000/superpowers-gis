@@ -1,37 +1,60 @@
-# Testing Superpowers
+# Testing Superpowers (GIS-focused fork)
 
-Superpowers has two distinct kinds of tests, each in its own directory:
+This fork keeps two distinct kinds of tests:
 
-- **`tests/`** — does the plugin's non-LLM code work? Bash + node + python integration tests for brainstorm-server JS, OpenCode plugin loading, codex-plugin sync, and analysis utilities.
-- **`evals/`** — do agents behave correctly on real LLM sessions? Python harness driving real tmux sessions of Claude Code / Codex / Gemini CLI, with an LLM actor and verifier judging skill compliance.
+- **`tests/`** ? deterministic/static and host-integration checks (manifest wiring, plugin/bootstrap behavior, packaging scripts, utilities).
+- **`evals/`** ? real coding-agent behavior evals (LLM sessions). These are slower and require external harness/model setup.
 
-## Plugin tests
+## Default gate for this fork (current phase)
 
-Live in `tests/`. Currently:
+Use these as the default gate for GIS-conversion/runtime-manifest changes:
 
-- `tests/brainstorm-server/` — node test suite for the brainstorm server JS code.
-- `tests/opencode/` — bash tests for OpenCode plugin loading, bootstrap caching, and tool registration.
-- `tests/codex-plugin-sync/` — bash sync verification.
-- `tests/kimi/` — bash/Python checks for Kimi plugin manifest wiring.
-- `tests/claude-code/test-helpers.sh`, `analyze-token-usage.py` — utilities used by remaining bash tests.
-- `tests/claude-code/test-subagent-driven-development.sh` — agent-can-describe-SDD test (no quorum counterpart; tests description-recall, not behavior).
-- `tests/claude-code/test-subagent-driven-development-integration.sh` — extended SDD integration with token analysis (quorum covers the YAGNI subset; bash adds commit-count, Claude Code task-tracking, and token telemetry assertions).
-- `tests/claude-code/test-worktree-native-preference.sh` — RED-GREEN-REFACTOR validation for worktree skill (quorum covers the PRESSURE phase; bash also covers RED/GREEN baselines).
-- `tests/explicit-skill-requests/` — Haiku-specific, multi-turn, and skill-name-prompted tests not covered by quorum.
-- `tests/diagnosing-superpowers/test-skill-structure.sh` — structural checks for the diagnosing-superpowers skill (frontmatter, referenced files, leak scan, word budget); behavior-scenario eval records are kept by the maintainer outside the repo.
+- `node tests/opencode/test-bootstrap-caching.mjs .opencode/plugins/superpowers.js present`
+- `node tests/opencode/test-bootstrap-caching.mjs .opencode/plugins/superpowers.js missing` (run with a temporary missing `skills/using-superpowers/SKILL.md`, then restore)
+- `node tests/opencode/test-session-bootstrap.mjs .opencode/plugins/superpowers.js`
+- `node --test tests/pi/test-pi-extension.mjs`
+- `py -3 -m pytest tests/hermes/test_bootstrap.py tests/hermes/test_plugin.py -q`
+- `bash tests/kimi/test-plugin-manifest.sh` (when bash is available)
+- `bash tests/codex/test-marketplace-manifest.sh` and `bash tests/codex/test-package-codex-plugin.sh` (when bash is available)
+- `bash tests/antigravity/test-plugin-manifest.sh` (when bash is available)
+- `bash tests/devin/test-devin-plugin.sh` (when bash is available)
 
-Run plugin tests via the relevant directory's `run-*.sh` or `npm test`.
+Also run targeted static checks after skill/manifest edits:
+
+- every `skills/*/SKILL.md` has valid frontmatter with `name` and `description`
+- every `name` matches its directory name
+- `.muse-plugin/plugin.json` skill paths exist on disk
+- `.kimi-plugin/plugin.json` `sessionStart.skill` exists
+
+## Legacy / upstream workflow tests (not default gate)
+
+The repository still contains upstream Superpowers workflow-oriented tests and docs (TDD/brainstorming/subagent workflow era). Treat them as **legacy/reference** for this GIS-focused fork unless a task explicitly migrates them.
+
+Examples:
+- `tests/claude-code/*` workflow behavior scripts
+- `tests/explicit-skill-requests/*`
+- `tests/skill-triggering/*` prompts/assertions tied to old workflow skills
+- `tests/subagent-driven-dev/*`
+
+If you modify those areas, update the tests deliberately; otherwise do not block GIS runtime/manifest work on them.
+
+## Plugin tests (what exists now)
+
+- `tests/opencode/` ? OpenCode plugin/bootstrap behavior (Node + bash integration scripts)
+- `tests/pi/` ? Pi extension registration/bootstrap behavior
+- `tests/hermes/` ? Hermes bootstrap/plugin behavior
+- `tests/kimi/` ? Kimi plugin manifest checks
+- `tests/codex/` ? Codex marketplace/packaging checks
+- `tests/devin/` ? Devin manifest checks
+- `tests/antigravity/` ? Antigravity manifest/description checks
+- `tests/brainstorm-server/` ? brainstorm server JS tests (legacy feature surface; run only when touching it)
 
 ## Skill behavior evals
 
-Live in `evals/` (the [superpowers-evals](https://github.com/prime-radiant-inc/superpowers-evals/) eval lab, since renamed from Drill). Quorum is the harness CLI — one part of the system: it drives real coding-agent CLIs through a Gauntlet QA agent and grades them against each scenario's acceptance criteria plus deterministic post-checks. Scenarios live at `evals/scenarios/<name>/`. See `evals/README.md` for setup, the container runtime, and the safety model. Quick start (local break-glass run):
+LLM-behavior evals live in `evals/` (see `evals/README.md`). They are not part of the default static gate in this environment.
 
-```bash
-cd evals
-bun install
-export SUPERPOWERS_ROOT=/path/to/superpowers
-bun run quorum run scenarios/triggering-test-driven-development --coding-agent claude
-bun run quorum show <run-dir>
-```
+When changing skill routing/trigger behavior, prefer adding:
 
-Quorum scenarios are slow (3-30+ minutes each) and run real LLM sessions in permissive modes — read `evals/README.md`'s Live Eval Risk section first. Only the static gates (`bun run check`, `bun run quorum check`) are safe for public CI; the natural follow-up remains a tiered model (static gates on PR, live sweep nightly + on-demand).
+1. static/manifest/bootstrap checks (deterministic)
+2. a short manual smoke checklist for target hosts
+3. LLM eval scenarios only when the environment/harness is available

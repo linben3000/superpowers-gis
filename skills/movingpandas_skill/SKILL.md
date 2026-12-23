@@ -1,5 +1,5 @@
 ---
-name: movingpandas
+name: movingpandas_skill
 description: Trajectory data analysis using MovingPandas. Use when users want to work with GPS/tracking数据, analyze movement trajectories, detect stops, smooth trajectories, calculate metrics (speed, distance, direction), generalize tracks, or visualize movement data on interactive maps.
 ---
 

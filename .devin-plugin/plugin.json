@@ -1,7 +1,7 @@
 {
   "name": "superpowers",
   "version": "7.1.0",
-  "description": "An agentic skills framework & software development methodology that works: planning, TDD, debugging, and collaboration workflows.",
+  "description": "GIS skills library for Devin: geospatial analysis, mapping, remote sensing, OSM, GeoServer, PostGIS, and tile workflows.",
   "author": {
     "name": "Jesse Vincent",
     "email": "jesse@fsck.com"
@@ -10,13 +10,15 @@
   "repository": "https://github.com/obra/superpowers",
   "license": "MIT",
   "keywords": [
-    "brainstorming",
-    "subagent-driven-development",
-    "skills",
-    "planning",
-    "tdd",
-    "debugging",
-    "code-review",
-    "workflow"
+    "gis",
+    "geospatial",
+    "postgis",
+    "geoserver",
+    "osm",
+    "raster",
+    "vector",
+    "mapping",
+    "remote-sensing",
+    "tiles"
   ]
 }

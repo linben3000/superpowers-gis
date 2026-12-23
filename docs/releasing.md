@@ -8,7 +8,7 @@ Superpowers uses semver, `MAJOR.MINOR.PATCH`, and tags look like `vX.Y.Z`.
 
 - **Patch:** fixes and skill tuning that doesn't change how you use Superpowers.
 - **Minor:** new skills, new harness support, or new behavior.
-- **Major:** a rebuilt core skill or a change that breaks how people use Superpowers. v7.0.0 rebuilt brainstorming.
+- **Major:** a rebuilt core skill or a change that breaks how people use Superpowers. v7.0.0 rebuilt a core workflow skill.
 
 ## Before you start
 
@@ -36,8 +36,8 @@ Edit `RELEASE-NOTES.md` directly. Don't draft the notes in a separate doc or art
 
 ### Voice
 
-- **Active voice.** "We rebuilt brainstorming from scratch," not "Brainstorming was rebuilt."
-- **Say what's better.** Lead with what the new version does well, not what the old one did badly. When a change brings Superpowers back to what it was always for, say so. For v7.0.0, the lead said brainstorming does "a much better job of what it was always for: helping you work out what you actually want and put it into words."
+- **Active voice.** "We rebuilt X from scratch," not "X was rebuilt."
+- **Say what's better.** Lead with what the new version does well, not what the old one did badly. When a change brings Superpowers back to what it was always for, say so. For example, describe what the rebuilt skill now does better for the user.
 - **Plain, concrete words.** Prefer "works better" to inflated phrasing. Read `elements-of-style:writing-clearly-and-concisely` before drafting.
 - **Write for users, not maintainers.** Describe what changed in their sessions, not the internals.
 

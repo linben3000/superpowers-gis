@@ -1,6 +1,6 @@
 ---
 name: "cli-anything-geoai"
-description: "AI-powered geospatial analysis CLI. Segment satellite imagery, detect objects, classify images, detect changes, download data, and manage raster/vector operations -- all from the command line with JSON output for agent integration."
+description: AI-powered geospatial analysis CLI. Segment satellite imagery, detect objects, classify images, detect changes, download data, and manage raster/vector operations -- all from the command line with JSON output for agent integration.
 ---
 
 # cli-anything-geoai

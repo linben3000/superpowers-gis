@@ -1,4 +1,4 @@
-# Installing Superpowers for OpenCode
+# Installing Superpowers (GIS-focused fork) for OpenCode
 
 ## Prerequisites
 
@@ -36,10 +36,10 @@ Restart OpenCode. V2 uses the `opencode` command; `opencode2` may be available
 as an alias. The plugin installs through OpenCode's plugin manager and
 registers all skills.
 
-Verify by asking: "Tell me about your superpowers"
+Verify by asking: "Use gdal to inspect this GeoTIFF" (or another GIS prompt)
 
 OpenCode uses its own plugin install. If you also use Claude Code, Codex, or
-another harness, install Superpowers separately for each one.
+another harness, install this repository separately for each one.
 
 ## Migrating from the old symlink-based install
 
@@ -64,7 +64,7 @@ Use OpenCode's native `skill` tool:
 
 ```
 use skill tool to list skills
-use skill tool to load brainstorming
+use skill tool to load gdal
 ```
 
 ## Updating
@@ -85,7 +85,7 @@ V1 `plugin` key and the V2 `plugins` key):
 
 On V2, pin `v6.4.1` or later; `v6.3.0` and earlier releases load only on V1.
 
-## Troubleshooting
+## Notes
 
 ### Plugin not loading
 

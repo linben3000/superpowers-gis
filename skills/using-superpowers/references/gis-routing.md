@@ -1,4 +1,4 @@
-# GIS Skill Routing (Superpowers GIS)
+# GIS Skill Routing
 
 Use this when the task involves GIS, maps, remote sensing, spatial data, geospatial databases, tile services, routing on OSM, or coordinate systems.
 
