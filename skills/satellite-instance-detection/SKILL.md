@@ -1,3 +1,8 @@
+---
+name: satellite-instance-detection
+description: Satellite/aerial image instance segmentation and object detection datasets catalog and download guidance. Use when the user needs satellite imagery datasets, instance segmentation, object detection benchmarks, remote sensing data sources, or ????/?????/????/??????.
+---
+
 # Skill: Satellite Instance Detection Dataset
 
 提供卫星/航空图像实例分割和目标检测数据集的描述及下载链接。

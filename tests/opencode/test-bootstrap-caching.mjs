@@ -233,7 +233,7 @@ function assertTeachesBareSkillIds(flavor, text, param) {
     failures.push(`expected ${flavor} bootstrap to tell the model to drop the superpowers: prefix (bootstrap references ${refs.join(', ')})`);
   }
   if (!text.includes(`\`superpowers:brainstorming\` → \`skill\` with \`${param}: "brainstorming"\``)) {
-    failures.push(`expected ${flavor} bootstrap to show superpowers:brainstorming loading as \`skill\` with \`${param}: "brainstorming"\``);
+    failures.push(`expected ${flavor} bootstrap to show superpowers:gdal loading as \`skill\` with \`${param}: "brainstorming"\``);
   }
   return failures;
 }

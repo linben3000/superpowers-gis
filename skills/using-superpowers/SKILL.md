@@ -19,16 +19,17 @@ This is not negotiable. You cannot rationalize your way out of this.
 
 **Invoke relevant or requested skills BEFORE any response or action** — including clarifying questions, exploring the codebase, or checking files. If it turns out wrong for the situation, you don't have to use it.
 
-**Before entering plan mode:** if you haven't already brainstormed, invoke the brainstorming skill first.
+**GIS tasks:** if the task involves GIS, maps, remote sensing, spatial data, geospatial databases, GeoServer, OSM, tiles, routing, or coordinate systems, read `references/gis-routing.md` first (or use its routing rules below if the reference cannot be read) and then load the specific GIS skill(s). Do not force a GIS skill for non-GIS work.
 
 Then announce "Using [skill] to [purpose]" and follow the skill exactly. If it has a checklist, create a todo per item.
 
 ## Skill Priority
 
-When multiple skills apply, process skills come first — they set the approach, then implementation skills (frontend-design, etc.) carry it out. Brainstorming and systematic-debugging are Superpowers' most common process skills, but the rule holds for any of them.
+When multiple skills apply, process/coordination skills come first — they set the approach, then domain/implementation skills carry it out.
 
-- "Let's build X" → superpowers:brainstorming first, then implementation skills.
-- "Fix this bug" → superpowers:systematic-debugging first, then domain skills.
+- "Analyze this shapefile and load to PostGIS" — pick the primary GIS skill first (`geopandas` or `postgis` by task boundary), then add helpers only as needed.
+- "Fix this GeoServer publish failure" — use `geoserver-admin`/`geoserver-install` based on whether it's runtime management vs installation/config.
+- "Build a MapLibre map for vector tiles" — use `maplibre-docs` (and `openmaptiles`/`cesium` only if the task actually crosses those boundaries).
 
 ## Red Flags
 

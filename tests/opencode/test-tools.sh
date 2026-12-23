@@ -85,11 +85,11 @@ assert_contains "$output" "PROJECT_SKILL_MARKER_67890" "native skill tool loaded
 # Test 3: Test bundled superpowers skill loading
 echo ""
 echo "Test 3: Testing native skill tool with a superpowers skill..."
-echo "  Running opencode with brainstorming skill..."
+echo "  Running opencode with gdal skill..."
 
-run_opencode output "$TEST_HOME/test-project" "Call the skill tool with name \"brainstorming\". Then tell me the loaded skill title."
-assert_contains "$output" '"name":"brainstorming"' "native skill tool loaded bundled brainstorming skill"
-assert_contains "$output" "Brainstorming Ideas Into Designs" "brainstorming skill content was returned"
+run_opencode output "$TEST_HOME/test-project" "Call the skill tool with name \"gdal\". Then tell me the loaded skill title."
+assert_contains "$output" '"name":"gdal"' "native skill tool loaded bundled gdal skill"
+assert_contains "$output" "GDAL" "gdal skill content was returned"
 
 echo ""
 echo "=== All native skill tool tests passed ==="
