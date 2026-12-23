@@ -1,0 +1,94 @@
+{
+  "layers": {
+    "circle": {
+      "type": "circle",
+      "description": "圆形点",
+      "paint": {
+        "circle-radius": 5,
+        "circle-color": "#ff0000",
+        "circle-opacity": 1,
+        "circle-stroke-width": 1,
+        "circle-stroke-color": "#ffffff"
+      }
+    },
+    "fill": {
+      "type": "fill",
+      "description": "面填充",
+      "paint": {
+        "fill-color": "#ff0000",
+        "fill-opacity": 0.5,
+        "fill-outline-color": "#000000"
+      }
+    },
+    "fill-extrusion": {
+      "type": "fill-extrusion",
+      "description": "3D拉伸",
+      "paint": {
+        "fill-extrusion-color": "#ff0000",
+        "fill-extrusion-height": ["get", "height"],
+        "fill-extrusion-base": 0,
+        "fill-extrusion-opacity": 0.6
+      }
+    },
+    "line": {
+      "type": "line",
+      "description": "线段",
+      "paint": {
+        "line-color": "#ff0000",
+        "line-width": 2,
+        "line-opacity": 1,
+        "line-cap": "round",
+        "line-join": "round"
+      }
+    },
+    "symbol": {
+      "type": "symbol",
+      "description": "图标和文字",
+      "paint": {
+        "icon-color": "#ff0000",
+        "text-color": "#000000"
+      },
+      "layout": {
+        "icon-image": "icon-name",
+        "text-field": ["get", "name"],
+        "text-font": ["Open Sans Regular"],
+        "text-size": 12
+      }
+    },
+    "heatmap": {
+      "type": "heatmap",
+      "description": "热力图",
+      "paint": {
+        "heatmap-weight": ["get", "density"],
+        "heatmap-intensity": 1,
+        "heatmap-radius": 30,
+        "heatmap-opacity": 0.8
+      }
+    },
+    "hillshade": {
+      "type": "hillshade",
+      "description": "山体阴影",
+      "paint": {
+        "hillshade-shadow-color": "#3a3a3a",
+        "hillshade-exaggeration": 0.5
+      }
+    },
+    "background": {
+      "type": "background",
+      "description": "背景",
+      "paint": {
+        "background-color": "#ffffff",
+        "background-opacity": 1
+      }
+    },
+    "raster": {
+      "type": "raster",
+      "description": "栅格图层",
+      "paint": {
+        "raster-opacity": 1,
+        "raster-contrast": 0,
+        "raster-saturation": 0
+      }
+    }
+  }
+}

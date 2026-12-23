@@ -1,0 +1,59 @@
+{
+  "controls": {
+    "NavigationControl": {
+      "class": "maplibregl.NavigationControl",
+      "description": "缩放按钮和罗盘",
+      "options": {
+        "showCompass": true,
+        "showZoom": true
+      },
+      "positions": ["top-left", "top-right", "bottom-left", "bottom-right"]
+    },
+    "ScaleControl": {
+      "class": "maplibregl.ScaleControl",
+      "description": "比例尺",
+      "options": {
+        "maxWidth": 100,
+        "unit": "metric"
+      },
+      "units": ["metric", "imperial", "nautical"]
+    },
+    "AttributionControl": {
+      "class": "maplibregl.AttributionControl",
+      "description": "属性信息",
+      "options": {
+        "compact": false,
+        "customAttribution": "..."
+      }
+    },
+    "FullscreenControl": {
+      "class": "maplibregl.FullscreenControl",
+      "description": "全屏按钮",
+      "options": {}
+    },
+    "GeolocateControl": {
+      "class": "maplibregl.GeolocateControl",
+      "description": "定位",
+      "options": {
+        "positionOptions": { "enableHighAccuracy": false, "timeout": 6000 },
+        "trackUserLocation": true,
+        "showUserLocation": true
+      }
+    },
+    "TerrainControl": {
+      "class": "maplibregl.TerrainControl",
+      "description": "3D地形",
+      "options": {
+        "source": "raster-dem source ID",
+        "exaggeration": 1
+      }
+    },
+    "GlobeControl": {
+      "class": "maplibregl.GlobeControl",
+      "description": "地球仪投影",
+      "options": {
+        "autoRotate": false
+      }
+    }
+  }
+}

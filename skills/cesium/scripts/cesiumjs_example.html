@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CesiumJS 3D Tiles 示例</title>
+    <script src="https://cesium.com/downloads/cesiumjs/releases/1.124/Build/Cesium/Cesium.js"></script>
+    <link href="https://cesium.com/downloads/cesiumjs/releases/1.124/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body, #cesiumContainer {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #toolbar {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 100;
+            background: rgba(42, 42, 42, 0.9);
+            padding: 10px;
+            border-radius: 4px;
+        }
+        #toolbar button {
+            background: #0078d7;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+        #toolbar button:hover { background: #005a9e; }
+        #info {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            z-index: 100;
+            background: rgba(42, 42, 42, 0.9);
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            max-width: 400px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div id="cesiumContainer"></div>
+
+    <div id="toolbar">
+        <button onclick="flyToBeijing()">北京</button>
+        <button onclick="flyToShanghai()">上海</button>
+        <button onclick="resetView()">重置</button>
+    </div>
+
+    <div id="info">
+        <div id="infoContent">点击查看详细信息</div>
+    </div>
+
+    <script>
+        // 配置 Ion Token (替换为您的 Token)
+        Cesium.Ion.defaultAccessToken = 'YOUR_ION_TOKEN';
+
+        // 创建 Viewer
+        const viewer = new Cesium.Viewer('cesiumContainer', {
+            terrainProvider: Cesium.createWorldTerrain(),
+            baseLayerPicker: true,
+            timeline: false,
+            animation: false,
+            infoBox: true,
+            selectionIndicator: true
+        });
+
+        // 简化深度检测
+        viewer.scene.globe.depthTestAgainstTerrain = false;
+
+        // 加载本地 tileset
+        let currentTileset = null;
+
+        async function loadTileset(url) {
+            try {
+                if (currentTileset) {
+                    viewer.scene.primitives.remove(currentTileset);
+                }
+
+                currentTileset = await Cesium.Cesium3DTileset.fromUrl(url);
+                viewer.scene.primitives.add(currentTileset);
+
+                viewer.camera.flyTo(currentTileset);
+                console.log('Tileset loaded:', url);
+            } catch (error) {
+                console.error('Error loading tileset:', error);
+            }
+        }
+
+        // 加载 Ion 资产
+        async function loadIonAsset(assetId) {
+            try {
+                if (currentTileset) {
+                    viewer.scene.primitives.remove(currentTileset);
+                }
+
+                currentTileset = await Cesium.Cesium3DTileset.fromIonAssetId(assetId);
+                viewer.scene.primitives.add(currentTileset);
+
+                viewer.camera.flyTo(currentTileset);
+                console.log('Asset loaded:', assetId);
+            } catch (error) {
+                console.error('Error loading asset:', error);
+            }
+        }
+
+        // 坐标转换示例
+        function coordExamples() {
+            // 经纬度转笛卡尔
+            const beijing = Cesium.Cartesian3.fromDegrees(116.4074, 39.9042, 0);
+            console.log('北京 ECEF:', beijing);
+
+            // 笛卡尔转经纬度
+            const cartographic = Cesium.Cartographic.fromCartesian(beijing);
+            console.log('经度:', Cesium.Math.toDegrees(cartographic.longitude));
+            console.log('纬度:', Cesium.Math.toDegrees(cartographic.latitude));
+            console.log('高度:', cartographic.height);
+        }
+
+        // 位置飞行
+        function flyToBeijing() {
+            viewer.camera.flyTo({
+                destination: Cesium.Cartesian3.fromDegrees(116.4074, 39.9042, 5000),
+                orientation: {
+                    heading: Cesium.Math.toRadians(0),
+                    pitch: Cesium.Math.toRadians(-45),
+                    roll: 0
+                }
+            });
+        }
+
+        function flyToShanghai() {
+            viewer.camera.flyTo({
+                destination: Cesium.Cartesian3.fromDegrees(121.4737, 31.2304, 3000)
+            });
+        }
+
+        function resetView() {
+            viewer.camera.flyHome(2);
+        }
+
+        // 点击事件
+        const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+
+        handler.setInputAction(function(movement) {
+            const picked = viewer.scene.pick(movement.position);
+
+            if (Cesium.defined(picked) && picked instanceof Cesium.Cesium3DTileFeature) {
+                const info = document.getElementById('infoContent');
+                let html = '<strong>选中特征:</strong><br>';
+
+                const propertyNames = picked.getPropertyIds();
+                for (const name of propertyNames) {
+                    html += `${name}: ${picked.getProperty(name)}<br>`;
+                }
+
+                info.innerHTML = html;
+            }
+        }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+
+        // 样式应用示例
+        function applyStyle() {
+            if (!currentTileset) return;
+
+            currentTileset.style = new Cesium.Cesium3DTileStyle({
+                color: {
+                    conditions: [
+                        ['${height} > 200', 'color("red")'],
+                        ['${height} > 100', 'color("orange")'],
+                        ['${height} > 50', 'color("yellow")'],
+                        ['true', 'color("blue")']
+                    ]
+                },
+                pointSize: 5
+            });
+        }
+
+        // 示例用法
+        // loadTileset('http://localhost:8000/tileset/tileset.json');
+        // loadIonAsset(12345);
+        // applyStyle();
+
+        console.log('CesiumJS 初始化完成');
+        coordExamples();
+    </script>
+</body>
+</html>

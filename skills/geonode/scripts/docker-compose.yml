@@ -1,0 +1,92 @@
+version: '3'
+services:
+  geonode:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: geonode
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_HOST=db
+      - DATABASE_PORT=5432
+      - DATABASE_NAME=geonode
+      - DATABASE_USERNAME=geonode
+      - DATABASE_PASSWORD=geonode
+      - GEOSERVER_URL=http://geoserver:8080/geoserver/
+      - GEOSERVER_PUBLIC_LOCATION=http://localhost:8080/geoserver/
+      - SITE_DOMAIN=localhost:8000
+      - SECRET_KEY=change-this-in-production
+      - DEBUG=off
+    volumes:
+      - ./uploaded:/geonode/uploaded
+    depends_on:
+      - db
+      - geoserver
+    restart: unless-stopped
+
+  db:
+    image: postgis/postgis:15-3.4
+    container_name: geonode_db
+    environment:
+      - POSTGRES_PASSWORD=geonode
+      - POSTGRES_DB=geonode
+      - POSTGRES_USER=geonode
+    volumes:
+      - ./dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U geonode"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  geoserver:
+    image: geonode/geoserver:2.25.x
+    container_name: geonode_geoserver
+    environment:
+      - GEOSERVER_PASSWORD=geoserver
+      - INITIAL_ADMIN_USER=admin
+      - INITIAL_ADMIN_PASSWORD=admin
+    volumes:
+      - ./geoserver_data:/opt/geoserver_data
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: geonode_rabbitmq
+    ports:
+      - "15672:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=geonode
+      - RABBITMQ_DEFAULT_PASS=geonode
+    restart: unless-stopped
+
+  celery:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: celery -A geonode worker -l info
+    container_name: geonode_celery
+    environment:
+      - DATABASE_HOST=db
+      - DATABASE_PORT=5432
+      - DATABASE_NAME=geonode
+      - DATABASE_USERNAME=geonode
+      - DATABASE_PASSWORD=geonode
+      - GEOSERVER_URL=http://geoserver:8080/geoserver/
+    volumes:
+      - ./uploaded:/geonode/uploaded
+    depends_on:
+      - db
+      - rabbitmq
+    restart: unless-stopped
+
+volumes:
+  dbdata:
+  geoserver_data:
+  uploaded:

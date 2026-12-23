@@ -1,0 +1,74 @@
+{
+  "sources": {
+    "geojson": {
+      "type": "geojson",
+      "description": "GeoJSON 矢量数据",
+      "options": {
+        "data": "URL 或 GeoJSON 对象",
+        "maxzoom": 14,
+        "generateId": false,
+        "buffer": 128,
+        "tolerance": 0.375
+      }
+    },
+    "vector": {
+      "type": "vector",
+      "description": "Mapbox Vector Tiles",
+      "options": {
+        "url": "tiles.json URL",
+        "tiles": ["URL 数组"],
+        "maxzoom": 14,
+        "minzoom": 0,
+        "bounds": [-180, -85.0511287798, 180, 85.0511287798]
+      }
+    },
+    "raster": {
+      "type": "raster",
+      "description": "栅格瓦片",
+      "options": {
+        "url": "tiles.json URL",
+        "tiles": ["URL 数组"],
+        "maxzoom": 18,
+        "tileSize": 256,
+        "scheme": "xyz"
+      }
+    },
+    "raster-dem": {
+      "type": "raster-dem",
+      "description": "高程数据（用于3D地形）",
+      "options": {
+        "url": "URL",
+        "tiles": ["URL 数组"],
+        "maxzoom": 15,
+        "tileSize": 256,
+        "encoding": "mapbox"
+      }
+    },
+    "image": {
+      "type": "image",
+      "description": "单张图片",
+      "options": {
+        "url": "图片 URL",
+        "coordinates": [[lng, lat], [lng, lat], [lng, lat], [lng, lat]]
+      }
+    },
+    "video": {
+      "type": "video",
+      "description": "视频图层",
+      "options": {
+        "urls": ["URL 数组"],
+        "coordinates": [[lng, lat], [lng, lat], [lng, lat], [lng, lat]],
+        "loop": true
+      }
+    },
+    "canvas": {
+      "type": "canvas",
+      "description": "HTML Canvas",
+      "options": {
+        "canvas": "元素 ID",
+        "coordinates": [[lng, lat], [lng, lat], [lng, lat], [lng, lat]],
+        "animate": true
+      }
+    }
+  }
+}
