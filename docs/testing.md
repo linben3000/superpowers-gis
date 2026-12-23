@@ -9,22 +9,27 @@ This fork keeps two distinct kinds of tests:
 
 Use these as the default gate for GIS-conversion/runtime-manifest changes:
 
-- `node tests/opencode/test-bootstrap-caching.mjs .opencode/plugins/superpowers.js present`
+- `bash tests/opencode/run-tests.sh` (5 tests: plugin loading, bootstrap caching, session bootstrap, hook registration, skill registration)
 - `node tests/opencode/test-bootstrap-caching.mjs .opencode/plugins/superpowers.js missing` (run with a temporary missing `skills/using-superpowers/SKILL.md`, then restore)
-- `node tests/opencode/test-session-bootstrap.mjs .opencode/plugins/superpowers.js`
+- `bash tests/hooks/test-session-start.sh` (hook JSON protocol)
 - `node --test tests/pi/test-pi-extension.mjs`
 - `py -3 -m pytest tests/hermes/test_bootstrap.py tests/hermes/test_plugin.py -q`
 - `bash tests/kimi/test-plugin-manifest.sh` (when bash is available)
-- `bash tests/codex/test-marketplace-manifest.sh` and `bash tests/codex/test-package-codex-plugin.sh` (when bash is available)
-- `bash tests/antigravity/test-plugin-manifest.sh` (when bash is available)
+- `bash tests/codex/test-marketplace-manifest.sh` and `bash tests/codex/test-package-codex-plugin.sh` (requires `jq`, `zip`, `unzip`, `shasum`, `tar`, `gzip`)
+- `bash tests/antigravity/test-plugin-manifest.sh` (when bash is available; `agy` CLI validation is skipped if not installed)
 - `bash tests/devin/test-devin-plugin.sh` (when bash is available)
+- `bash tests/skill-layout/test-no-dev-files-in-skills.sh`
 
 Also run targeted static checks after skill/manifest edits:
 
 - every `skills/*/SKILL.md` has valid frontmatter with `name` and `description`
-- every `name` matches its directory name
-- `.muse-plugin/plugin.json` skill paths exist on disk
+- every `name` matches its directory name and is unique
+- `.muse-plugin/plugin.json` `capabilities.skills[].path` entries exist on disk
 - `.kimi-plugin/plugin.json` `sessionStart.skill` exists
+- `.devin-plugin/plugin.json` skill names exist
+- current runtime/manifest/install-doc scope contains no deleted workflow skill names
+
+See `docs/gis-routing-smoke.md` for the GIS routing rule audit and host smoke checklist.
 
 ## Legacy / upstream workflow tests (not default gate)
 

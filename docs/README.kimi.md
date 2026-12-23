@@ -1,10 +1,10 @@
-# Superpowers for Kimi Code
+# Superpowers GIS for Kimi Code
 
-Complete guide for using Superpowers with [Kimi Code](https://github.com/MoonshotAI/kimi-code).
+Complete guide for using Superpowers GIS with [Kimi Code](https://github.com/MoonshotAI/kimi-code).
 
 ## Installation
 
-Superpowers is available in Kimi Code's plugin marketplace.
+Superpowers GIS is available in Kimi Code's plugin marketplace.
 
 Open the plugin manager:
 

@@ -26,7 +26,7 @@ def assert_equal(actual, expected, label):
 assert_equal(marketplace.get("name"), "superpowers-dev", "marketplace name")
 assert_equal(
     marketplace.get("interface", {}).get("displayName"),
-    "Superpowers Dev",
+    "Superpowers GIS Dev",
     "marketplace display name",
 )
 

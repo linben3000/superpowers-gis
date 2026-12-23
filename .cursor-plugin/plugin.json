@@ -1,6 +1,6 @@
 {
   "name": "superpowers",
-  "displayName": "Superpowers",
+  "displayName": "Superpowers GIS",
   "description": "GIS skills library: geospatial analysis, mapping, remote sensing, OSM, GeoServer, PostGIS, and tile workflows",
   "version": "7.1.0",
   "author": {

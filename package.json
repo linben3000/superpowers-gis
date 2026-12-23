@@ -16,7 +16,8 @@
     "remote-sensing",
     "tiles",
     "skills",
-    "plugin"
+    "plugin",
+    "pi-package"
   ],
   "pi": {
     "extensions": [

@@ -1,8 +1,8 @@
-Superpowers
+# Superpowers GIS
 
-Superpowers (GIS-focused fork) is a skills library for coding agents, built on the Superpowers plugin/runtime structure. It provides a `using-superpowers` bootstrap plus domain skills for geospatial data processing, spatial databases, web maps, 3D geospatial visualization, OSM/routing, and GeoServer/GeoNode workflows.
+Superpowers GIS is a GIS-focused skills library for coding agents, built on the Superpowers plugin/runtime structure. It provides a `using-superpowers` bootstrap plus domain skills for geospatial data processing, spatial databases, web maps, 3D geospatial visualization, OSM/routing, and GeoServer/GeoNode workflows.
 
-> Note: This fork keeps the existing Superpowers runtime/plugin compatibility layer for now (internal plugin IDs/names remain `superpowers` until a separate rename phase). The skill set and routing are GIS-focused.
+> Note: This fork keeps the existing Superpowers runtime/plugin compatibility layer for now (internal plugin IDs/names remain `superpowers` until a separate rename phase). The display name, skill set, and routing are GIS-focused.
 
 ## How it works
 
@@ -27,7 +27,7 @@ Installation differs by harness. If you use more than one, install separately fo
 
 ### Claude Code
 
-Superpowers is available via plugin marketplace flows supported by Claude Code.
+Superpowers GIS is available via plugin marketplace flows supported by Claude Code.
 
 - Register marketplace (this repo marketplace manifest):
 
@@ -83,7 +83,7 @@ gemini extensions install https://github.com/obra/superpowers
 /plugins
 ```
 
-Then install Superpowers from marketplace, or install from this repository:
+Then install Superpowers GIS from marketplace, or install from this repository:
 
 ```text
 /plugins install https://github.com/obra/superpowers
@@ -118,6 +118,13 @@ Install the plugin and approve hooks as required by Muse, then restart active se
 - `Use postgis to design a spatial table and write an ST_Intersects query.`
 - `Use geoserver-admin to publish a GeoTIFF layer and configure an SLD style.`
 - `Use maplibre-docs to add a GeoJSON source and popup to a web map.`
+
+## Known limitations
+
+- Installation commands, cache paths, repository URLs, and internal plugin IDs/names remain `superpowers` for compatibility with existing host installs.
+- Some upstream workflow-oriented tests and docs remain as legacy/reference and are not part of the default gate.
+- Codex portal packaging requires prior OpenAI skill metadata (`skills/*/agents/openai.yaml`) from an official package, plus `jq`, `zip`, `unzip`, `shasum`, `tar`, and `gzip`.
+- GIS routing quality in live sessions depends on the host model; see `docs/gis-routing-smoke.md` for the current rule-level audit and host smoke checklist.
 
 ## Validation (current)
 

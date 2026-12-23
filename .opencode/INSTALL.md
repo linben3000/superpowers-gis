@@ -1,4 +1,4 @@
-# Installing Superpowers (GIS-focused fork) for OpenCode
+# Installing Superpowers GIS for OpenCode
 
 ## Prerequisites
 

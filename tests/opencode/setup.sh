@@ -34,7 +34,15 @@ cp "$REPO_ROOT/.opencode/plugins/superpowers.js" "$SUPERPOWERS_PLUGIN_FILE"
 
 # Register plugin via symlink (what OpenCode actually reads)
 mkdir -p "$OPENCODE_CONFIG_DIR/plugins"
-ln -sf "$SUPERPOWERS_PLUGIN_FILE" "$OPENCODE_CONFIG_DIR/plugins/superpowers.js"
+if ! ln -sf "$SUPERPOWERS_PLUGIN_FILE" "$OPENCODE_CONFIG_DIR/plugins/superpowers.js" 2>/dev/null \
+    || [ ! -L "$OPENCODE_CONFIG_DIR/plugins/superpowers.js" ]; then
+    # Platforms without symlink privileges (e.g. Git Bash on Windows) get a
+    # copy (ln -sf may silently create a regular file). The plugin resolves
+    # skills relative to its realpath, so mirror the skills directory at the
+    # copy's ../../skills location as well.
+    cp "$SUPERPOWERS_PLUGIN_FILE" "$OPENCODE_CONFIG_DIR/plugins/superpowers.js"
+    cp -r "$SUPERPOWERS_SKILLS_DIR" "$(dirname "$OPENCODE_CONFIG_DIR")/skills"
+fi
 
 # Create test skills in different locations for testing
 

@@ -227,10 +227,10 @@ skill_count="$(find "$extracted/skills" -mindepth 1 -maxdepth 1 -type d | wc -l 
 metadata_count="$(find "$extracted/skills" -path '*/agents/openai.yaml' -type f | wc -l | tr -d ' ')"
 assert_equals "$metadata_count" "$skill_count" "every packaged skill has OpenAI metadata"
 
-if [[ -x "$extracted/skills/subagent-driven-development/scripts/task-brief" ]]; then
-  pass "archive preserves executable script mode"
+if [[ -f "$extracted/skills/gdal/SKILL.md" ]]; then
+  pass "archive preserves regular skill file"
 else
-  fail "archive preserves executable script mode"
+  fail "archive preserves regular skill file"
 fi
 
 zip_times="$(python3 - "$archive" <<'PY'
@@ -273,8 +273,8 @@ tar_archive_paths="$(list_archive "$tar_archive" | normalize_archive_paths)"
 assert_equals "$tar_archive_paths" "$archive_paths" "zip and tar.gz archives contain the same paths"
 assert_packaged_manifest "$tar_archive"
 
-tar_task_brief_mode="$(tar -tzvf "$tar_archive" skills/subagent-driven-development/scripts/task-brief | awk '{print $1}')"
-assert_equals "$tar_task_brief_mode" "-rwxr-xr-x" "tar.gz archive preserves executable script mode"
+tar_manifest_mode="$(tar -tzvf "$tar_archive" .codex-plugin/plugin.json | awk '{print $1}')"
+assert_equals "$tar_manifest_mode" "-rw-r--r--" "tar.gz archive preserves regular file mode"
 
 tar_metadata_times="$(python3 - "$tar_archive" <<'PY'
 import sys, tarfile

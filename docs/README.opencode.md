@@ -1,6 +1,6 @@
-# Superpowers (GIS-focused fork) for OpenCode
+# Superpowers GIS for OpenCode
 
-Guide for using this GIS-focused Superpowers fork with [OpenCode.ai](https://opencode.ai).
+Guide for using Superpowers GIS with [OpenCode.ai](https://opencode.ai).
 
 ## Installation
 

@@ -25,7 +25,7 @@
   "skills": "./skills/",
   "hooks": {},
   "interface": {
-    "displayName": "Superpowers",
+    "displayName": "Superpowers GIS",
     "shortDescription": "GIS skills and workflows",
     "longDescription": "Use GIS skills to route and execute geospatial work across GDAL/rasterio, GeoPandas/PostGIS, GeoServer, OSM, web maps, 3D tiles, and remote-sensing workflows.",
     "developerName": "Jesse Vincent",
