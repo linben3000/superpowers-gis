@@ -28,7 +28,7 @@ Also run targeted static checks after skill/manifest edits:
 
 ## Legacy / upstream workflow tests (not default gate)
 
-The repository still contains upstream Superpowers workflow-oriented tests and docs (TDD/brainstorming/subagent workflow era). Treat them as **legacy/reference** for this GIS-focused fork unless a task explicitly migrates them.
+The repository still contains upstream workflow-oriented tests and docs from the pre-GIS fork era. Treat them as **legacy/reference** for this GIS-focused fork unless a task explicitly migrates them.
 
 Examples:
 - `tests/claude-code/*` workflow behavior scripts

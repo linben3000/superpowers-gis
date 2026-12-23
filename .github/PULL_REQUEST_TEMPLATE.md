@@ -97,24 +97,25 @@ What your human partner asked you to do, in their words:
      ACCEPTANCE TEST: Open a clean session in the new harness and send
      exactly this user message:
 
-         Let's make a react todo list
+         Help me clip this GeoTIFF by a shapefile
 
-     A working integration auto-triggers the `brainstorming` skill before
-     any code is written. Paste the complete transcript below.
+     A working integration auto-triggers the relevant GIS skill (for this
+     prompt, typically `gdal` or `geopandas` depending on routing) before
+     taking action. Paste the complete transcript below.
 
      These are NOT real integrations and PRs that ship them will be closed:
 
      - Manually copying skill files into the harness
      - Wrapping with `npx skills` or similar at-runtime shims
      - Anything that requires the user to opt in to skills per-session
-     - Anything where brainstorming does not auto-trigger on the test above
+     - Anything where the relevant GIS skill does not auto-trigger on the test above
 
      If you are not sure whether your integration loads the bootstrap at
      session start, it does not.
 -->
 
 <details>
-<summary>Clean-session transcript for "Let's make a react todo list"</summary>
+<summary>Clean-session transcript for "Help me clip this GeoTIFF by a shapefile"</summary>
 
 ```
 paste the complete transcript here
