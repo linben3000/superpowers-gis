@@ -32,19 +32,19 @@ Superpowers GIS is available via plugin marketplace flows supported by Claude Co
 - Register marketplace (this repo marketplace manifest):
 
   ```bash
-  /plugin marketplace add obra/superpowers-marketplace
+  /plugin marketplace add linben3000/superpowers-gis-marketplace
   ```
 
 - Install plugin:
 
   ```bash
-  /plugin install superpowers@superpowers-marketplace
+  /plugin install superpowers@superpowers-dev
   ```
 
 ### Antigravity
 
 ```bash
-agy plugin install https://github.com/obra/superpowers
+agy plugin install https://github.com/linben3000/superpowers-gis
 ```
 
 ### Codex CLI
@@ -68,13 +68,13 @@ In Cursor Agent chat:
 ### Devin CLI
 
 ```bash
-devin plugins install obra/superpowers
+devin plugins install linben3000/superpowers-gis
 ```
 
 ### Gemini CLI
 
 ```bash
-gemini extensions install https://github.com/obra/superpowers
+gemini extensions install https://github.com/linben3000/superpowers-gis
 ```
 
 ### Kimi Code
@@ -86,7 +86,7 @@ gemini extensions install https://github.com/obra/superpowers
 Then install Superpowers GIS from marketplace, or install from this repository:
 
 ```text
-/plugins install https://github.com/obra/superpowers
+/plugins install https://github.com/linben3000/superpowers-gis
 ```
 
 ### OpenCode
@@ -96,7 +96,7 @@ See `docs/README.opencode.md` and `.opencode/INSTALL.md` for OpenCode V1/V2 setu
 ### Pi
 
 ```bash
-pi install git:github.com/obra/superpowers
+pi install git:github.com/linben3000/superpowers-gis
 ```
 
 Then run `pi` in a fresh process.
@@ -104,7 +104,7 @@ Then run `pi` in a fresh process.
 ### Hermes Agent
 
 ```bash
-hermes plugins install obra/superpowers
+hermes plugins install linben3000/superpowers-gis
 ```
 
 ### Muse
@@ -121,7 +121,7 @@ Install the plugin and approve hooks as required by Muse, then restart active se
 
 ## Known limitations
 
-- Installation commands, cache paths, repository URLs, and internal plugin IDs/names remain `superpowers` for compatibility with existing host installs.
+- Installation commands and repository URLs point to `linben3000/superpowers-gis`, while internal plugin IDs/names and cache paths remain `superpowers` for compatibility with existing host installs.
 - Some upstream workflow-oriented tests and docs remain as legacy/reference and are not part of the default gate.
 - Codex portal packaging requires prior OpenAI skill metadata (`skills/*/agents/openai.yaml`) from an official package, plus `jq`, `zip`, `unzip`, `shasum`, `tar`, and `gzip`.
 - GIS routing quality in live sessions depends on the host model; see `docs/gis-routing-smoke.md` for the current rule-level audit and host smoke checklist.

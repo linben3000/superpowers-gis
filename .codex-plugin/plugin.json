@@ -7,8 +7,8 @@
     "email": "jesse@fsck.com",
     "url": "https://github.com/obra"
   },
-  "homepage": "https://github.com/obra/superpowers",
-  "repository": "https://github.com/obra/superpowers",
+  "homepage": "https://github.com/linben3000/superpowers-gis",
+  "repository": "https://github.com/linben3000/superpowers-gis",
   "license": "MIT",
   "keywords": [
     "gis",
@@ -39,8 +39,8 @@
       "Help me process this GeoTIFF raster.",
       "How do I publish a layer to GeoServer?"
     ],
-    "websiteURL": "https://github.com/obra/superpowers",
-    "supportURL": "https://github.com/obra/superpowers/issues",
+    "websiteURL": "https://github.com/linben3000/superpowers-gis",
+    "supportURL": "https://github.com/linben3000/superpowers-gis/issues",
     "privacyPolicyURL": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
     "termsOfServiceURL": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
     "brandColor": "#F59E0B",
