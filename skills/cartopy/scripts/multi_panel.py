@@ -134,7 +134,7 @@ def create_projection_grid(
     Parameters
     ----------
     projections : dict
-        投影名称和���象的字典
+        投影名称和对象的字典
     data : tuple, optional
         (lon, lat, z) 数据
     title : str

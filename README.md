@@ -32,13 +32,13 @@ Superpowers GIS is available via plugin marketplace flows supported by Claude Co
 - Register marketplace (this repo marketplace manifest):
 
   ```bash
-  /plugin marketplace add linben3000/superpowers-gis-marketplace
+  /plugin marketplace add linben3000/superpowers-gis
   ```
 
 - Install plugin:
 
   ```bash
-  /plugin install superpowers@superpowers-dev
+  /plugin install superpowers-gis@superpowers-dev
   ```
 
 ### Antigravity
@@ -55,14 +55,14 @@ Open plugin UI:
 /plugins
 ```
 
-Then search for `superpowers` and install. (Use this repo's Codex plugin metadata when installing from source/dev flows.)
+Then search for `superpowers-gis` and install. (Use this repo's Codex plugin metadata when installing from source/dev flows.)
 
 ### Cursor
 
 In Cursor Agent chat:
 
 ```text
-/add-plugin superpowers
+/add-plugin superpowers-gis
 ```
 
 ### Devin CLI
@@ -121,7 +121,7 @@ Install the plugin and approve hooks as required by Muse, then restart active se
 
 ## Known limitations
 
-- Installation commands and repository URLs point to `linben3000/superpowers-gis`, while internal plugin IDs/names and cache paths remain `superpowers` for compatibility with existing host installs.
+- Installation commands, repository URLs, and plugin manifest names use `linben3000/superpowers-gis` / `superpowers-gis`, while runtime plugin IDs, the `superpowers:` skill namespace, and cache paths remain `superpowers` for compatibility with existing host installs.
 - Some upstream workflow-oriented tests and docs remain as legacy/reference and are not part of the default gate.
 - Codex portal packaging requires prior OpenAI skill metadata (`skills/*/agents/openai.yaml`) from an official package, plus `jq`, `zip`, `unzip`, `shasum`, `tar`, and `gzip`.
 - GIS routing quality in live sessions depends on the host model; see `docs/gis-routing-smoke.md` for the current rule-level audit and host smoke checklist.

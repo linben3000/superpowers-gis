@@ -1,10 +1,10 @@
 {
-  "name": "superpowers",
-  "version": "7.1.0",
+  "name": "superpowers-gis",
+  "version": "0.1.0",
   "description": "GIS skills library for Devin: geospatial analysis, mapping, remote sensing, OSM, GeoServer, PostGIS, and tile workflows.",
   "author": {
-    "name": "Jesse Vincent",
-    "email": "jesse@fsck.com"
+    "name": "ben",
+    "email": "linben3000@gmail.com"
   },
   "homepage": "https://github.com/linben3000/superpowers-gis",
   "repository": "https://github.com/linben3000/superpowers-gis",

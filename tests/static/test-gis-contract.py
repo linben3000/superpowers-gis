@@ -2,7 +2,8 @@
 """Static contract checks for the Superpowers GIS fork.
 
 Covers skill frontmatter/links/size, host manifest skill references,
-deleted-skill/URL scope, and version consistency. Run from anywhere:
+deleted-skill/URL scope, UTF-8 corruption, install addresses, and version
+consistency. Run from anywhere:
 
     python tests/static/test-gis-contract.py
 """
@@ -16,6 +17,30 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SKILL_SIZE_LIMIT = 20000
+REPO_SLUG = "linben3000/superpowers-gis"
+INSTALL_DOCS = [".opencode/INSTALL.md", "docs/README.opencode.md"]
+DOC_SURFACES = [
+    "README.md",
+    "AGENTS.md",
+    "docs/testing.md",
+    "docs/README.opencode.md",
+    "docs/README.kimi.md",
+    "docs/porting-to-a-new-harness.md",
+    "docs/host-smoke.md",
+    "docs/gis-routing-smoke.md",
+    "docs/releasing.md",
+]
+SKIP_DIRS = {
+    ".git",
+    "node_modules",
+    "__pycache__",
+    ".pytest_cache",
+    ".idea",
+    ".worktrees",
+    ".private-journal",
+    "evals",
+}
+BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".pdf", ".zip", ".woff", ".woff2"}
 
 DELETED_SKILLS = {
     "agent-browser",
@@ -62,6 +87,7 @@ RUNTIME_FILES = [
     "docs/porting-to-a-new-harness.md",
     "docs/host-smoke.md",
     "docs/gis-routing-smoke.md",
+    ".github/ISSUE_TEMPLATE/config.yml",
     "hooks/run-hook.cmd",
 ]
 RUNTIME_GLOBS = [
@@ -154,16 +180,21 @@ def check_manifests(skills: list[str]) -> None:
             fail(f".devin-plugin/plugin.json: unknown skill {name}")
 
 
-def check_runtime_scope() -> None:
+def runtime_paths() -> list[Path]:
     paths = [ROOT / rel for rel in RUNTIME_FILES]
     for pattern in RUNTIME_GLOBS:
         paths.extend(sorted(ROOT.glob(pattern)))
-
     seen: set[Path] = set()
+    result: list[Path] = []
     for path in paths:
-        if not path.is_file() or path in seen:
-            continue
-        seen.add(path)
+        if path.is_file() and path not in seen:
+            seen.add(path)
+            result.append(path)
+    return result
+
+
+def check_runtime_scope() -> None:
+    for path in runtime_paths():
         try:
             text = read_text(path)
         except UnicodeDecodeError:
@@ -176,6 +207,72 @@ def check_runtime_scope() -> None:
                 fail(f"{rel}: references deleted/legacy skill '{skill}'")
         if "obra/superpowers" in text:
             fail(f"{rel}: references upstream repo 'obra/superpowers'")
+
+
+def check_install_addresses() -> None:
+    for path in runtime_paths():
+        rel = path.relative_to(ROOT).as_posix()
+        try:
+            text = read_text(path)
+        except UnicodeDecodeError:
+            continue
+        for match in re.finditer(r"linben3000/([A-Za-z0-9_.-]+)", text):
+            repo = match.group(1).rstrip(".")
+            if repo not in ("superpowers-gis", "superpowers-gis.git"):
+                fail(f"{rel}: unexpected repo reference '{match.group(0)}' (expected {REPO_SLUG})")
+
+    readme = read_text(ROOT / "README.md")
+    if f"/plugin marketplace add {REPO_SLUG}" not in readme:
+        fail(f"README.md: Claude Code install must use '/plugin marketplace add {REPO_SLUG}'")
+
+    marketplace = load_json(ROOT / ".claude-plugin/marketplace.json")
+    plugin = load_json(ROOT / ".claude-plugin/plugin.json")
+    plugin_name = plugin["name"]
+    if marketplace["plugins"][0]["name"] != plugin_name:
+        fail(f".claude-plugin/marketplace.json: plugin name != .claude-plugin/plugin.json name '{plugin_name}'")
+    install_cmd = f"/plugin install {plugin_name}@{marketplace['name']}"
+    if install_cmd not in readme:
+        fail(f"README.md: Claude Code install must use '{install_cmd}'")
+    if f"/add-plugin {plugin_name}" not in readme:
+        fail(f"README.md: Cursor install must use '/add-plugin {plugin_name}'")
+
+    expected = load_json(ROOT / "package.json")["version"]
+    for rel in INSTALL_DOCS:
+        path = ROOT / rel
+        if not path.is_file():
+            continue
+        for match in re.finditer(r"linben3000/superpowers-gis(?:\.git)?#v(\d+\.\d+\.\d+)", read_text(path)):
+            if match.group(1) != expected:
+                fail(f"{rel}: pinned version v{match.group(1)} != package.json version {expected}")
+
+
+def check_utf8_clean() -> None:
+    scanned = 0
+    for path in ROOT.rglob("*"):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(ROOT)
+        if any(part in SKIP_DIRS for part in rel.parts) or path.suffix.lower() in BINARY_SUFFIXES:
+            continue
+        raw = path.read_bytes()
+        if b"\0" in raw[:8192]:
+            continue
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            fail(f"{rel.as_posix()}: invalid UTF-8 ({exc})")
+            continue
+        scanned += 1
+        if "\ufffd" in text:
+            fail(f"{rel.as_posix()}: contains {text.count(chr(0xFFFD))} U+FFFD replacement character(s)")
+
+    for rel in DOC_SURFACES:
+        path = ROOT / rel
+        if path.is_file() and " ? " in read_text(path):
+            fail(f"{rel}: corrupted dash/arrow ' ? ' (encoding damage)")
+
+    if scanned == 0:
+        fail("no text files scanned for UTF-8 corruption")
 
 
 def check_versions() -> None:
@@ -206,6 +303,8 @@ def main() -> int:
     skills = check_skills()
     check_manifests(skills)
     check_runtime_scope()
+    check_install_addresses()
+    check_utf8_clean()
     check_versions()
 
     if errors:
@@ -213,7 +312,7 @@ def main() -> int:
             print(f"FAIL: {error}", file=sys.stderr)
         print(f"{len(errors)} static contract error(s)", file=sys.stderr)
         return 1
-    print(f"PASS: {len(skills)} skills, manifests, runtime scope, and versions are consistent")
+    print(f"PASS: {len(skills)} skills, manifests, install addresses, UTF-8, and versions are consistent")
     return 0
 
 

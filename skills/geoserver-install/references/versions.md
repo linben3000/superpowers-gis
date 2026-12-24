@@ -178,7 +178,7 @@ curl http://admin:geoserver@localhost:8080/geoserver/rest/about/manifest.json | 
 cp -r $GEOSERVER_HOME/data_dir $GEOSERVER_HOME/data_dir.backup
 
 # 版本差异大时可能需要数据迁移
-# 查看 release notes 中��迁移说明
+# 查看 release notes 中的迁移说明
 ```
 
 ### 3. Java 版本

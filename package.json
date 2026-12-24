@@ -1,6 +1,6 @@
 {
-  "name": "superpowers",
-  "version": "7.1.0",
+  "name": "superpowers-gis",
+  "version": "0.1.0",
   "description": "GIS skills library and routing bootstrap for coding agents",
   "type": "module",
   "main": ".opencode/plugins/superpowers.js",

@@ -2,18 +2,18 @@
   "name": "superpowers-dev",
   "description": "Development marketplace for Superpowers GIS skills library",
   "owner": {
-    "name": "Jesse Vincent",
-    "email": "jesse@fsck.com"
+    "name": "ben",
+    "email": "linben3000@gmail.com"
   },
   "plugins": [
     {
-      "name": "superpowers",
+      "name": "superpowers-gis",
       "description": "GIS skills library: geospatial analysis, mapping, remote sensing, OSM, GeoServer, PostGIS, and tile workflows",
-      "version": "7.1.0",
+      "version": "0.1.0",
       "source": "./",
       "author": {
-        "name": "Jesse Vincent",
-        "email": "jesse@fsck.com"
+        "name": "ben",
+        "email": "linben3000@gmail.com"
       }
     }
   ]

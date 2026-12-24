@@ -111,7 +111,7 @@ V1 `plugin` key and the V2 `plugins` key):
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/linben3000/superpowers-gis.git#v7.1.0"]
+  "plugin": ["superpowers@git+https://github.com/linben3000/superpowers-gis.git#v0.1.0"]
 }
 ```
 
@@ -148,7 +148,7 @@ Skills speak in actions rather than naming any one runtime's tools. The bootstra
 
 - "Create a todo" / "mark complete in todo list" → `todowrite`
 - `Subagent (general-purpose):` template → OpenCode's `task` tool with `subagent_type: "general"` (or `"explore"` for codebase exploration)
-- "Invoke a skill" ? OpenCode's native `skill` tool with the bare skill name (`superpowers:gdal` ? `name: "gdal"`)
+- "Invoke a skill" → OpenCode's native `skill` tool with the bare skill name (`superpowers:gdal` → `name: "gdal"`)
 - "Read a file" → `read`
 - "Create a file" / "edit a file" / "delete a file" → `apply_patch` when available (OpenCode exposes it to most `gpt-` models); otherwise `write` to create or overwrite files, `edit` for targeted changes, and `bash` for deletion
 - "Run a shell command" → `bash`
@@ -159,7 +159,7 @@ Skills speak in actions rather than naming any one runtime's tools. The bootstra
 
 - "Create a todo" → `todowrite` when available (`experimental.todo`); otherwise the mapping tells the model to track the plan in a markdown file (or the harness's plan facility) instead
 - `Subagent (general-purpose):` template → OpenCode's `subagent` tool with `agent: "general"` (or `"explore"`); pass `sessionID` to continue a previous subagent
-- "Invoke a skill" ? OpenCode's native `skill` tool with the bare skill id (`superpowers:gdal` ? `id: "gdal"`)
+- "Invoke a skill" → OpenCode's native `skill` tool with the bare skill id (`superpowers:gdal` → `id: "gdal"`)
 - "Read a file" → `read`
 - "Create, edit, or delete files" → use `patch` with `patchText` when available; otherwise use `write` to create or overwrite files, `edit` for targeted changes, and `shell` for deletion
 - "Run a shell command" → `shell` (`command`, `workdir`, `timeout`, `background`)

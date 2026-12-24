@@ -144,7 +144,7 @@ const tileset = await Cesium.Cesium3DTileset.fromUrl(
 );
 viewer.scene.primitives.add(tileset);
 
-// 3. 加载 Ion 资���
+// 3. 加载 Ion 资源
 const ionTileset = await Cesium.Cesium3DTileset.fromIonAssetId(12345);
 viewer.scene.primitives.add(ionTileset);
 

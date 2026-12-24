@@ -1,7 +1,7 @@
 {
-  "name": "superpowers",
+  "name": "superpowers-gis",
   "displayName": "Superpowers GIS",
-  "version": "7.1.0",
+  "version": "0.1.0",
   "description": "GIS skills for geospatial analysis and mapping",
   "logo": "assets/antigravity-logo.png",
   "suggestedPrompts": [
@@ -21,8 +21,8 @@
     "remote-sensing"
   ],
   "author": {
-    "name": "Jesse Vincent",
-    "email": "jesse@fsck.com"
+    "name": "ben",
+    "email": "linben3000@gmail.com"
   },
   "homepage": "https://github.com/linben3000/superpowers-gis",
   "repository": "https://github.com/linben3000/superpowers-gis",

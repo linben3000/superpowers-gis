@@ -461,7 +461,7 @@ GIS Geography 网站精选的10个最佳免费GIS数据源：
 |------|------|----------|
 | Shapefile | ESRI矢量格式 | 通用 |
 | GeoJSON | JSON格式矢量 | Web开发 |
-| KML | Google Earth | 可��化 |
+| KML | Google Earth | 可视化 |
 | GPX | GPS轨迹 | 导航 |
 
 ### 常见栅格格式

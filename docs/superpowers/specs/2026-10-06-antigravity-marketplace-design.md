@@ -64,7 +64,7 @@ matches our other harness dotdirs. Fields:
 | `suggestedPrompts` | `I've got an idea for something I'd like to build`, `Let's figure out why this broke` (Jesse's copy) |
 | `category` | `Developer Tools` |
 | `keywords` | lowercase, matching `.claude-plugin/plugin.json` keywords |
-| `author` | `{ "name": "Jesse Vincent", "email": "jesse@fsck.com" }`, matching `.claude-plugin/plugin.json` |
+| `author` | `{ "name": "ben", "email": "linben3000@gmail.com" }`, matching `.claude-plugin/plugin.json` |
 | `homepage`, `repository` | `https://github.com/obra/superpowers` |
 | `license` | `MIT` |
 

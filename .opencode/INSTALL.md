@@ -79,7 +79,7 @@ V1 `plugin` key and the V2 `plugins` key):
 
 ```json
 {
-  "plugin": ["superpowers@git+https://github.com/linben3000/superpowers-gis.git#v7.1.0"]
+  "plugin": ["superpowers@git+https://github.com/linben3000/superpowers-gis.git#v0.1.0"]
 }
 ```
 

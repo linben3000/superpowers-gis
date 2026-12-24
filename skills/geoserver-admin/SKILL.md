@@ -144,7 +144,7 @@ stores = geoserver.get_stores(workspace="my_workspace")
 
 ## 图层管理
 
-### 从 Shapefile 发布���层
+### 从 Shapefile 发布图层
 
 ```python
 geoserver.upload_shapefile(

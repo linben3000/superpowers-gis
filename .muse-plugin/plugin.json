@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "name": "superpowers",
+  "name": "superpowers-gis",
   "displayName": "Superpowers GIS",
-  "version": "7.1.0",
+  "version": "0.1.0",
   "description": "GIS skills library for Muse: geospatial analysis, mapping, remote sensing, OSM, GeoServer, PostGIS, and tile workflows",
   "compat": {
     "source": "native",

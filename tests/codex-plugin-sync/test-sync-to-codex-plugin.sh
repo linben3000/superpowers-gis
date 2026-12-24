@@ -230,21 +230,21 @@ EOF
 
     cat > "$repo/.codex-plugin/plugin.json" <<EOF
 {
-  "name": "superpowers",
+  "name": "superpowers-gis",
   "version": "$MANIFEST_VERSION"
 }
 EOF
 
     cat > "$repo/.kimi-plugin/plugin.json" <<EOF
 {
-  "name": "superpowers",
+  "name": "superpowers-gis",
   "version": "$MANIFEST_VERSION"
 }
 EOF
 
     cat > "$repo/.antigravity-plugin/plugin.json" <<EOF
 {
-  "name": "superpowers",
+  "name": "superpowers-gis",
   "version": "$MANIFEST_VERSION"
 }
 EOF
@@ -383,7 +383,7 @@ write_synced_destination_fixture() {
 
     cat > "$repo/plugins/superpowers/.codex-plugin/plugin.json" <<EOF
 {
-  "name": "superpowers",
+  "name": "superpowers-gis",
   "version": "$MANIFEST_VERSION"
 }
 EOF

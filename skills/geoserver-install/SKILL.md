@@ -307,7 +307,7 @@ python scripts/check_java.py
 # 检查 GeoServer 版本
 python scripts/check_version.py -u http://localhost:8080/geoserver
 
-# 下���扩展
+# 下载扩展
 python scripts/download_extension.py vectortiles
 
 # 验证安装

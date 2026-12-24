@@ -1,11 +1,11 @@
 {
-  "name": "superpowers",
-  "version": "7.1.0",
+  "name": "superpowers-gis",
+  "version": "0.1.0",
   "description": "GIS skills library and routing bootstrap for coding agents: geospatial analysis, mapping, remote sensing, OSM, GeoServer, PostGIS, and tile workflows.",
   "author": {
-    "name": "Jesse Vincent",
-    "email": "jesse@fsck.com",
-    "url": "https://github.com/obra"
+    "name": "ben",
+    "email": "linben3000@gmail.com",
+    "url": "https://github.com/linben3000"
   },
   "homepage": "https://github.com/linben3000/superpowers-gis",
   "repository": "https://github.com/linben3000/superpowers-gis",
@@ -28,7 +28,7 @@
     "displayName": "Superpowers GIS",
     "shortDescription": "GIS skills and workflows",
     "longDescription": "Use GIS skills to route and execute geospatial work across GDAL/rasterio, GeoPandas/PostGIS, GeoServer, OSM, web maps, 3D tiles, and remote-sensing workflows.",
-    "developerName": "Jesse Vincent",
+    "developerName": "ben",
     "category": "Developer Tools",
     "capabilities": [
       "Interactive",

@@ -2,8 +2,8 @@
 
 This fork keeps two distinct kinds of tests:
 
-- **`tests/`** ? deterministic/static and host-integration checks (manifest wiring, plugin/bootstrap behavior, packaging scripts, utilities).
-- **`evals/`** ? real coding-agent behavior evals (LLM sessions). These are slower and require external harness/model setup.
+- **`tests/`** — deterministic/static and host-integration checks (manifest wiring, plugin/bootstrap behavior, packaging scripts, utilities).
+- **`evals/`** — real coding-agent behavior evals (LLM sessions). These are slower and require external harness/model setup.
 
 ## Default gate for this fork (current phase)
 
@@ -32,6 +32,8 @@ The same default gate runs automatically in GitHub Actions (`.github/workflows/g
 - `.kimi-plugin/plugin.json` `sessionStart.skill` exists
 - `.devin-plugin/plugin.json` skill names exist
 - current runtime/manifest/install-doc scope contains no deleted workflow skill names or upstream-repo URLs
+- install addresses point to `linben3000/superpowers-gis`, README install commands match the Claude/Cursor plugin name, and OpenCode `#vX.Y.Z` pins match `package.json`
+- tracked text files are valid UTF-8 with no `U+FFFD` replacement characters or corrupted ASCII question-mark dash/arrow markers
 - all files listed in `.version-bump.json` agree with `package.json` version
 
 Optional host-specific validation when the corresponding CLI is installed:
@@ -55,14 +57,14 @@ If you modify those areas, update the tests deliberately; otherwise do not block
 
 ## Plugin tests (what exists now)
 
-- `tests/opencode/` ? OpenCode plugin/bootstrap behavior (Node + bash integration scripts)
-- `tests/pi/` ? Pi extension registration/bootstrap behavior
-- `tests/hermes/` ? Hermes bootstrap/plugin behavior
-- `tests/kimi/` ? Kimi plugin manifest checks
-- `tests/codex/` ? Codex marketplace/packaging checks
-- `tests/devin/` ? Devin manifest checks
-- `tests/antigravity/` ? Antigravity manifest/description checks
-- `tests/brainstorm-server/` ? brainstorm server JS tests (legacy feature surface; run only when touching it)
+- `tests/opencode/` — OpenCode plugin/bootstrap behavior (Node + bash integration scripts)
+- `tests/pi/` — Pi extension registration/bootstrap behavior
+- `tests/hermes/` — Hermes bootstrap/plugin behavior
+- `tests/kimi/` — Kimi plugin manifest checks
+- `tests/codex/` — Codex marketplace/packaging checks
+- `tests/devin/` — Devin manifest checks
+- `tests/antigravity/` — Antigravity manifest/description checks
+- `tests/brainstorm-server/` — brainstorm server JS tests (legacy feature surface; run only when touching it)
 
 ## Skill behavior evals
 
