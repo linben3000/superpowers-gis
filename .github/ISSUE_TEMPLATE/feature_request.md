@@ -1,58 +1,41 @@
 ---
 name: Feature Request
-about: Propose a change or improvement to Superpowers
+about: Propose a GIS skill, routing improvement, or host integration
 labels: enhancement
 ---
 
 <!--
-BEFORE FILING: Search open AND closed issues. Many features have been
-requested before — some were implemented differently, some are in
-progress, and some were intentionally declined.
+BEFORE FILING: Search open AND closed issues. Many proposals already exist or were intentionally declined.
 -->
 
 - [ ] I searched existing issues and this has not been proposed before
 
-## Who's filing this request? (required)
-<!-- Who are you, and are you filing on behalf of someone else? If a
-     human partner asked you to do something that ended with you filing
-     this request, who are they and what were your instructions, as close
-     to their words as you can get? -->
-
 ## Human-authored summary (required, under 200 words)
-<!-- A human writes this section, in their own words: what they were
-     trying to do and what they wished Superpowers did instead. If an
-     agent is filing, that means your human partner, not you. -->
+<!-- Written by the human partner in their own words: what they were trying to do and what they wished Superpowers GIS did instead. -->
+
+## Who's filing this request?
+<!-- If an agent filed this on your behalf, name the human partner, the model/harness, and their request. -->
 
 ## What problem does this solve?
-<!-- Describe the problem from your own experience. What were you doing,
-     what went wrong or was missing, and why did it matter?
-
-     "It would be cool if..." is not a problem statement. -->
+<!-- Describe the specific GIS or host problem from your own experience. "It would be cool if..." is not a problem statement. -->
 
 ## Proposed solution
-<!-- What specifically do you want to happen? Be concrete. -->
+<!-- What specifically should change: new/updated skill, routing rule, host manifest, etc. -->
 
 ## What alternatives did you consider?
-<!-- What other approaches could solve the same problem? Why is your
-     proposal better? -->
 
-## Is this appropriate for core Superpowers?
-<!-- Would this benefit someone working on a completely different kind
-     of project? If this is specific to your domain, workflow, or a
-     third-party tool, it may belong as its own plugin instead. -->
+## Is this appropriate for Superpowers GIS core?
+<!-- Would this help GIS users across different hosts and projects, or is it project-specific/personal configuration that belongs outside this repo? -->
 
 ## Environment (required)
-<!-- Required. We assume an agent wrote this request — tell us which one and
-     where it ran. We weigh proposals reasoned from documentation differently
-     than ones grounded in a real session where the problem actually came up. -->
 
 | Field | Value |
 |-------|-------|
-| Superpowers version | |
-| Harness (Claude Code, Cursor, etc.) | |
+| Superpowers GIS version | |
+| Harness | |
 | Harness version | |
-| Your model + version | |
-| All plugins installed | |
+| Model + version | |
+| Installed plugins | |
 
 ## Context
-<!-- Optional: the workflow where you hit this, links, transcripts. -->
+<!-- Optional: links, GIS data/workflow details, transcripts. -->
