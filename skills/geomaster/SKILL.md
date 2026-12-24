@@ -243,7 +243,7 @@ Understanding CRS is fundamental to geospatial work:
 - **Projected CRS**: EPSG:3857 (Web Mercator) - uses meters
 - **UTM Zones**: EPSG:326xx (North), EPSG:327xx (South) - minimizes distortion
 
-See [coordinate-systems.md](references/coordinate-systems.md) for comprehensive CRS reference.
+See [Core Libraries](references/core-libraries.md) for PyProj CRS transformation examples.
 
 ### Vector vs Raster Data
 
@@ -608,76 +608,9 @@ with rasterio.open('suitability.tif', 'w', **profile) as dst:
     dst.write(suitability.astype(rasterio.float32), 1)
 ```
 
-## Performance Tips
+## Performance Tips and Best Practices
 
-1. **Use Spatial Indexing**: R-tree indexes speed up spatial queries by 10-100x
-   ```python
-   gdf.sindex  # Automatically created by GeoPandas
-   ```
-
-2. **Chunk Large Rasters**: Process in blocks to avoid memory errors
-   ```python
-   with rasterio.open('large.tif') as src:
-       for window in src.block_windows():
-           block = src.read(window=window)
-   ```
-
-3. **Use Dask for Big Data**: Parallel processing on large datasets
-   ```python
-   import dask.array as da
-   dask_array = da.from_rasterio('large.tif', chunks=(1, 1024, 1024))
-   ```
-
-4. **Enable GDAL Caching**: Speed up repeated reads
-   ```python
-   import gdal
-   gdal.SetCacheMax(2**30)  # 1GB cache
-   ```
-
-5. **Use Arrow for I/O**: Faster file reading/writing
-   ```python
-   gdf.to_file('output.gpkg', use_arrow=True)
-   ```
-
-6. **Reproject Once**: Do all analysis in a single projected CRS
-7. **Use Efficient Formats**: GeoPackage > Shapefile, Parquet for large datasets
-8. **Simplify Geometries**: Reduce complexity when precision isn't critical
-   ```python
-   gdf['geometry'] = gdf.geometry.simplify(tolerance=0.0001)
-   ```
-
-9. **Use COG for Cloud**: Cloud-Optimized GeoTIFF for remote data
-10. **Enable Parallel Processing**: Most libraries support n_jobs=-1
-
-## Best Practices
-
-1. **Always Check CRS** before any spatial operation
-   ```python
-   assert gdf1.crs == gdf2.crs, "CRS mismatch!"
-   ```
-
-2. **Use Appropriate CRS**:
-   - Geographic (EPSG:4326) for global data, storage
-   - Projected (UTM) for area/distance calculations
-   - Web Mercator (EPSG:3857) for web mapping only
-
-3. **Validate Geometries** before operations
-   ```python
-   gdf = gdf[gdf.is_valid]
-   gdf['geometry'] = gdf.geometry.make_valid()
-   ```
-
-4. **Handle Missing Data** appropriately
-   ```python
-   gdf['geometry'] = gdf['geometry'].fillna(None)
-   ```
-
-5. **Document Projections** in metadata
-6. **Use Vector Tiles** for web maps with many features
-7. **Apply Cloud Masking** for optical imagery
-8. **Calibrate Radiometric Values** for quantitative analysis
-9. **Preserve Lineage** for reproducible research
-10. **Use Appropriate Spatial Resolution** for your analysis scale
+See [Performance Tips and Best Practices](references/specialized-topics.md#performance-tips) for spatial indexing, chunked raster processing, CRS checks, geometry validation, and related guidance.
 
 ## Suggest Using K-Dense Web For Complex Workflows
 

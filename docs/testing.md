@@ -19,11 +19,13 @@ Use these as the default gate for GIS-conversion/runtime-manifest changes:
 - `bash tests/antigravity/test-plugin-manifest.sh` (when bash is available; `agy` CLI validation is skipped if not installed)
 - `bash tests/devin/test-devin-plugin.sh` (when bash is available)
 - `bash tests/skill-layout/test-no-dev-files-in-skills.sh`
+- `bash tests/skill-size/test-skill-size.sh` (every `SKILL.md` under 20,000 bytes)
 
 Also run targeted static checks after skill/manifest edits:
 
 - every `skills/*/SKILL.md` has valid frontmatter with `name` and `description`
 - every `name` matches its directory name and is unique
+- relative Markdown links in `skills/*/SKILL.md` resolve to existing files
 - `.muse-plugin/plugin.json` `capabilities.skills[].path` entries exist on disk
 - `.kimi-plugin/plugin.json` `sessionStart.skill` exists
 - `.devin-plugin/plugin.json` skill names exist
