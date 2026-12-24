@@ -1,10 +1,11 @@
 # Host Smoke Results (2026-12-24)
 
-Environment: Windows, Git Bash, Node 22, Python 3.11, Claude Code CLI 2.1.101 installed; no other host CLIs (`opencode`, `codex`, `kimi`, `muse`, `pi`, `hermes`, `gemini`, `agy`, `devin`) on PATH. Outbound Anthropic API requests fail with `ECONNREFUSED` in this environment, so live LLM sessions could not be completed.
+Environment: Windows, Git Bash, Node 22, Python 3.11, Claude Code CLI 2.1.101 installed; `opencode` 1.19.6 installed into a temp prefix for smoke; no other host CLIs (`codex`, `kimi`, `muse`, `pi`, `hermes`, `gemini`, `agy`, `devin`) installed. Outbound Anthropic API requests fail with `ECONNREFUSED` in this environment, so live LLM routing sessions could not be completed.
 
 | Priority | Host | Check | Result | Notes |
 |---|---|---|---|---|
-| 1 | OpenCode | `bash tests/opencode/run-tests.sh` (plugin loading, bootstrap caching, session bootstrap, hook registration, 25-skills registration) | PASS | Plugin loaded by Node harness; no real `opencode` CLI on PATH. |
+| 1 | OpenCode | `bash tests/opencode/run-tests.sh` (plugin loading, bootstrap caching, session bootstrap, hook registration, 25-skills registration) | PASS | Plugin loaded by Node harness. |
+| 1 | OpenCode | real `opencode 1.19.6 serve` with isolated `OPENCODE_CONFIG_DIR` + `GET /api/skill` | PASS | All 25 skills discovered (`using-superpowers`, `gdal`, `geopandas`, `postgis`, `geoserver-admin`, `maplibre-docs`, ...), 0 deleted skills, no plugin errors in server logs. Live LLM session still pending (no reachable model provider). |
 | 2 | Claude Code | `claude plugin validate .` | PASS | Found and fixed a preexisting upstream schema error: root `description` is unrecognized by Claude Code 2.1.101; moved it to `metadata.description`. |
 | 2 | Claude Code | `claude -p "Reply with exactly OK." --plugin-dir . --output-format json --no-session-persistence` | PARTIAL | Plugin/hook startup produced no stderr errors; API call failed with `ECONNREFUSED` (network restriction, not a plugin error). |
 | 3 | Codex | `bash tests/codex/test-marketplace-manifest.sh` + `bash tests/codex/test-package-codex-plugin.sh` | PASS | Package test ran with local `jq`/`zip`/`shasum`/`python3` shims (not committed). No real `codex` CLI on PATH. |

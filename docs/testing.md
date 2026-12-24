@@ -20,16 +20,19 @@ Use these as the default gate for GIS-conversion/runtime-manifest changes:
 - `bash tests/devin/test-devin-plugin.sh` (when bash is available)
 - `bash tests/skill-layout/test-no-dev-files-in-skills.sh`
 - `bash tests/skill-size/test-skill-size.sh` (every `SKILL.md` under 20,000 bytes)
+- `python tests/static/test-gis-contract.py` (frontmatter, links, manifests, runtime scope, versions)
 
-Also run targeted static checks after skill/manifest edits:
+The same default gate runs automatically in GitHub Actions (`.github/workflows/gate.yml`) on pushes to `master`, pull requests, and manual dispatch.
 
-- every `skills/*/SKILL.md` has valid frontmatter with `name` and `description`
-- every `name` matches its directory name and is unique
+`tests/static/test-gis-contract.py` checks:
+
+- every `skills/*/SKILL.md` has valid frontmatter with `name` and `description`, `name` matches its directory, is unique, and size is under 20,000 bytes
 - relative Markdown links in `skills/*/SKILL.md` resolve to existing files
-- `.muse-plugin/plugin.json` `capabilities.skills[].path` entries exist on disk
+- `.muse-plugin/plugin.json` `capabilities.skills[].path` entries exist and cover all skills
 - `.kimi-plugin/plugin.json` `sessionStart.skill` exists
 - `.devin-plugin/plugin.json` skill names exist
-- current runtime/manifest/install-doc scope contains no deleted workflow skill names
+- current runtime/manifest/install-doc scope contains no deleted workflow skill names or upstream-repo URLs
+- all files listed in `.version-bump.json` agree with `package.json` version
 
 Optional host-specific validation when the corresponding CLI is installed:
 

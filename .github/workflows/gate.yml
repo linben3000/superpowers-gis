@@ -1,0 +1,68 @@
+name: Default gate
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install test toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y jq zip unzip libdigest-sha-perl
+          python -m pip install --quiet pytest
+          jq --version
+          zip -v | head -n 1
+          shasum --version
+
+      - name: OpenCode plugin test suite
+        run: bash tests/opencode/run-tests.sh
+
+      - name: OpenCode bootstrap caching (missing skill fallback)
+        run: |
+          mv skills/using-superpowers/SKILL.md "$RUNNER_TEMP/using-superpowers.SKILL.md"
+          trap 'mv "$RUNNER_TEMP/using-superpowers.SKILL.md" skills/using-superpowers/SKILL.md' EXIT
+          node tests/opencode/test-bootstrap-caching.mjs .opencode/plugins/superpowers.js missing
+
+      - name: SessionStart hook protocol
+        run: bash tests/hooks/test-session-start.sh
+
+      - name: Pi extension tests
+        run: node --test tests/pi/test-pi-extension.mjs
+
+      - name: Hermes bootstrap and plugin tests
+        run: python -m pytest tests/hermes/test_bootstrap.py tests/hermes/test_plugin.py -q
+
+      - name: Kimi, Codex, Devin, and Antigravity manifest/package checks
+        run: |
+          bash tests/kimi/test-plugin-manifest.sh
+          bash tests/codex/test-marketplace-manifest.sh
+          bash tests/codex/test-package-codex-plugin.sh
+          bash tests/devin/test-devin-plugin.sh
+          bash tests/antigravity/test-plugin-manifest.sh
+
+      - name: Skill layout, size, and static contract checks
+        run: |
+          bash tests/skill-layout/test-no-dev-files-in-skills.sh
+          bash tests/skill-size/test-skill-size.sh
+          python tests/static/test-gis-contract.py
