@@ -29,7 +29,12 @@ Also run targeted static checks after skill/manifest edits:
 - `.devin-plugin/plugin.json` skill names exist
 - current runtime/manifest/install-doc scope contains no deleted workflow skill names
 
-See `docs/gis-routing-smoke.md` for the GIS routing rule audit and host smoke checklist.
+Optional host-specific validation when the corresponding CLI is installed:
+
+- `claude plugin validate .`
+- live host smoke sessions per `docs/host-smoke.md`
+
+See `docs/gis-routing-smoke.md` for the GIS routing rule audit and `docs/host-smoke.md` for recorded host smoke results.
 
 ## Legacy / upstream workflow tests (not default gate)
 
