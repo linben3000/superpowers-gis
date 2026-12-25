@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Questions & Help
-    url: https://github.com/linben3000/superpowers-gis/discussions
-    about: For usage questions, GIS workflow help, and general discussion, please use GitHub Discussions instead of opening an issue.
+  - name: Documentation & Help
+    url: https://github.com/linben3000/superpowers-gis#readme
+    about: For installation and usage questions, please check the README first. To report a bug or request a GIS skill, use one of the issue templates below.
