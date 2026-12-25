@@ -20,6 +20,7 @@ Use these as the default gate for GIS-conversion/runtime-manifest changes:
 - `bash tests/devin/test-devin-plugin.sh` (when bash is available)
 - `bash tests/skill-layout/test-no-dev-files-in-skills.sh`
 - `bash tests/skill-size/test-skill-size.sh` (every `SKILL.md` under 20,000 bytes)
+- `bash tests/deepseek/test-plugin.sh` (DeepSeek Harness bundle contract)
 - `python tests/static/test-gis-contract.py` (frontmatter, links, manifests, runtime scope, versions)
 
 The same default gate runs automatically in GitHub Actions (`.github/workflows/gate.yml`) on pushes to `master`, pull requests, and manual dispatch.
@@ -31,6 +32,7 @@ The same default gate runs automatically in GitHub Actions (`.github/workflows/g
 - `.muse-plugin/plugin.json` `capabilities.skills[].path` entries exist and cover all skills
 - `.kimi-plugin/plugin.json` `sessionStart.skill` exists
 - `.devin-plugin/plugin.json` skill names exist
+- `.deepseek-plugin/package.json` and `cordis.patch.yml` describe a valid DSH bundle
 - current runtime/manifest/install-doc scope contains no deleted workflow skill names or upstream-repo URLs
 - install addresses point to `linben3000/superpowers-gis`, README install commands match the Claude/Cursor plugin name, and OpenCode `#vX.Y.Z` pins match `package.json`
 - tracked text files are valid UTF-8 with no `U+FFFD` replacement characters or corrupted ASCII question-mark dash/arrow markers
@@ -64,6 +66,7 @@ If you modify those areas, update the tests deliberately; otherwise do not block
 - `tests/codex/` — Codex marketplace/packaging checks
 - `tests/devin/` — Devin manifest checks
 - `tests/antigravity/` — Antigravity manifest/description checks
+- `tests/deepseek/` — DeepSeek Harness bundle checks
 - `tests/brainstorm-server/` — brainstorm server JS tests (legacy feature surface; run only when touching it)
 
 ## Skill behavior evals

@@ -9,7 +9,7 @@ Superpowers GIS is a GIS-focused skills library for coding agents, built on the 
 1. **Bootstrap** - the `using-superpowers` skill is injected/loaded at session start (host-dependent) and tells the agent to check for relevant skills before acting.
 2. **GIS routing** - for GIS/map/remote-sensing/spatial-data tasks, the agent uses `skills/using-superpowers/references/gis-routing.md` to pick the right GIS skill first.
 3. **Skill execution** - the selected skill's workflow is followed (for example `gdal`, `geopandas`, `postgis`, `geoserver-admin`, `maplibre-docs`).
-4. **Host-native tools** - the same skill content is used across hosts, while tool names are mapped per host/runtime (OpenCode, Claude/Cursor, Codex/Kimi/Muse, Pi/Hermes, Gemini, etc.).
+4. **Host-native tools** - the same skill content is used across hosts, while tool names are mapped per host/runtime (OpenCode, Claude/Cursor, Codex/Kimi/Muse, Pi/Hermes, Gemini, DeepSeek Harness, etc.).
 
 ## Included GIS skills
 
@@ -106,6 +106,17 @@ Then run `pi` in a fresh process.
 ```bash
 hermes plugins install linben3000/superpowers-gis
 ```
+
+### DeepSeek Harness
+
+From a local checkout:
+
+```bash
+dsh plugin --profile web add ./.deepseek-plugin
+```
+
+The bundle supports DeepSeek Harness `0.3.x` and exposes the repository's
+GIS skills plus the `using-superpowers` bootstrap.
 
 ### Muse
 

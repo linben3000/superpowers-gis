@@ -1,6 +1,6 @@
-# Host Smoke Results (2026-12-24)
+# Host Smoke Results (2026-12-25)
 
-Environment: Windows, Git Bash, Node 22, Python 3.11, Claude Code CLI 2.1.101 installed; `opencode` 1.19.6 installed into a temp prefix for smoke; no other host CLIs (`codex`, `kimi`, `muse`, `pi`, `hermes`, `gemini`, `agy`, `devin`) installed. Outbound Anthropic API requests fail with `ECONNREFUSED` in this environment, so live LLM routing sessions could not be completed.
+Environment: Windows, Git Bash, Node 22, Python 3.11, Claude Code CLI 2.1.101 installed; `opencode` 1.19.6 and DeepSeek Harness `0.3.0-rc.4` installed into isolated prefixes for smoke; the remaining host CLIs were installed under `D:\program\agent\bin`. Outbound Anthropic API requests fail with `ECONNREFUSED`; the DeepSeek API key used for headless execution is invalid, so live LLM routing sessions could not be completed.
 
 | Priority | Host | Check | Result | Notes |
 |---|---|---|---|---|
@@ -16,6 +16,7 @@ Environment: Windows, Git Bash, Node 22, Python 3.11, Claude Code CLI 2.1.101 in
 | 5 | Antigravity | `bash tests/antigravity/test-plugin-manifest.sh` | PASS | `agy` CLI validation skipped (`agy` not installed). |
 | 5 | Devin | `bash tests/devin/test-devin-plugin.sh` | PASS | Manifest/skill-name checks; no `devin` CLI on PATH. |
 | 5 | Gemini | static check of `gemini-extension.json` + `GEMINI.md` includes | PASS | No `gemini` CLI on PATH. |
+| 5 | DeepSeek Harness | `dsh --profile web --dump-default-config` after installing `.deepseek-plugin` | PASS | Bundle layer loads under `0.3.0-rc.4`; `dsh web` returns HTTP 200. Headless routing reaches the API and fails only with the configured invalid-key 401. |
 
 ## Remaining live-session checks
 Run in an environment with network access and the target host CLI installed:
@@ -24,5 +25,6 @@ Run in an environment with network access and the target host CLI installed:
 3. Codex / Kimi / Muse: install from local manifest/marketplace and verify skill discovery.
 4. Pi / Hermes: verify single bootstrap injection in a real session.
 5. Antigravity / Devin / Gemini: verify skill discovery and no startup errors.
+6. DeepSeek Harness: install `.deepseek-plugin` into a clean profile and confirm the bootstrap and GIS skill catalog in a valid-key headless session.
 
 Rule-level GIS routing checks (10 GIS prompts + 2 non-GIS negative controls) are recorded in `docs/gis-routing-smoke.md`.

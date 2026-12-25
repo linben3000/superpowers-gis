@@ -60,6 +60,7 @@ jobs:
           bash tests/codex/test-package-codex-plugin.sh
           bash tests/devin/test-devin-plugin.sh
           bash tests/antigravity/test-plugin-manifest.sh
+          bash tests/deepseek/test-plugin.sh
 
       - name: Skill layout, size, and static contract checks
         run: |

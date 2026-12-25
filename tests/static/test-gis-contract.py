@@ -81,6 +81,10 @@ RUNTIME_FILES = [
     ".pi/extensions/superpowers.ts",
     ".hermes-plugin/__init__.py",
     ".hermes-plugin/plugin.yaml",
+    ".deepseek-plugin/index.js",
+    ".deepseek-plugin/package.json",
+    ".deepseek-plugin/cordis.patch.yml",
+    ".deepseek-plugin/README.md",
     "docs/README.opencode.md",
     "docs/README.kimi.md",
     "docs/testing.md",
@@ -99,6 +103,7 @@ RUNTIME_GLOBS = [
     ".devin-plugin/*.json",
     ".kimi-plugin/*.json",
     ".muse-plugin/*.json",
+    ".deepseek-plugin/*.json",
 ]
 
 errors: list[str] = []
@@ -160,6 +165,17 @@ def check_skills() -> list[str]:
 
 def check_manifests(skills: list[str]) -> None:
     skill_set = set(skills)
+
+    deepseek = load_json(ROOT / ".deepseek-plugin/package.json")
+    if deepseek.get("name") != "dsh-superpowers-gis":
+        fail(".deepseek-plugin/package.json: unexpected bundle name")
+    if deepseek.get("dsh", {}).get("bundle", {}).get("patch") != "./cordis.patch.yml":
+        fail(".deepseek-plugin/package.json: missing dsh.bundle.patch")
+    if deepseek.get("engines", {}).get("dsh") != ">=0.3.0-rc.4 <0.4.0":
+        fail(".deepseek-plugin/package.json: unexpected engines.dsh")
+    patch = read_text(ROOT / ".deepseek-plugin/cordis.patch.yml")
+    if "- id: superpowers-gis" not in patch or "name: dsh-superpowers-gis" not in patch:
+        fail(".deepseek-plugin/cordis.patch.yml: missing bundle plugin row")
 
     muse = load_json(ROOT / ".muse-plugin/plugin.json")
     muse_paths = [entry["path"] for entry in muse["capabilities"]["skills"]]
